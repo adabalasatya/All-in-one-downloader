@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f2f4f7;
+  --surface: #ffffff;
+  --foreground: #111a26;
+  --muted: #4b596f;
+  --brand: #0a7f8f;
+  --brand-strong: #055f6c;
+  --accent: #f98b4b;
+  --line: #d7dee8;
+  --shadow: 0 16px 45px rgba(4, 18, 33, 0.14);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-space-grotesk);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(249, 139, 75, 0.35) 0%, rgba(249, 139, 75, 0) 35%),
+    radial-gradient(circle at 82% 20%, rgba(10, 127, 143, 0.28) 0%, rgba(10, 127, 143, 0) 38%),
+    linear-gradient(165deg, #eef3f8 0%, #f9fafb 45%, #e7eef8 100%);
+  color: var(--foreground);
+  font-family: var(--font-space-grotesk), sans-serif;
+}
+
+.glass-card {
+  background: color-mix(in srgb, var(--surface) 88%, white 12%);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+
+.mesh-overlay {
+  background-image:
+    linear-gradient(to right, rgba(110, 128, 154, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(110, 128, 154, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent);
+}
+
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(8px);
+  animation: drift 9s ease-in-out infinite alternate;
+}
+
+.orb-a {
+  width: 180px;
+  height: 180px;
+  background: rgba(10, 127, 143, 0.22);
+  top: -40px;
+  right: -35px;
+}
+
+.orb-b {
+  width: 140px;
+  height: 140px;
+  background: rgba(249, 139, 75, 0.24);
+  bottom: -35px;
+  left: -18px;
+  animation-delay: 1.2s;
+}
+
+.progress-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(110deg, transparent 10%, rgba(255, 255, 255, 0.35) 40%, transparent 75%);
+  animation: shimmer 1.7s linear infinite;
+}
+
+.fade-up {
+  animation: fadeUp 420ms ease both;
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(-8px) scale(1);
+  }
+  to {
+    transform: translateY(8px) scale(1.05);
+  }
+}
+
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
