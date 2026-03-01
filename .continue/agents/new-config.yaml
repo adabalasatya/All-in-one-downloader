@@ -1,0 +1,11 @@
+name: Local AI Setup
+version: 1.0.0
+
+models:
+  - name: Qwen Coder
+    provider: ollama
+    model: qwen2.5-coder:7b
+
+tabAutocompleteModel:
+  provider: ollama
+  model: qwen2.5-coder:7b
